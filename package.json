@@ -1,0 +1,11 @@
+{
+  "name": "satyahook-developer-tools",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "express": "^4.21.0"
+  }
+}

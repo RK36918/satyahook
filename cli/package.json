@@ -1,0 +1,35 @@
+{
+  "name": "satyahook",
+  "version": "0.1.0",
+  "description": "Test Razorpay and Cashfree webhooks on localhost: a free public link that forwards to your laptop, no account needed",
+  "license": "MIT",
+  "homepage": "https://satyahook.com",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "satyahook": "bin/satyahook.js"
+  },
+  "files": [
+    "bin/satyahook.js",
+    "lib/listen.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@route11/cli": "^0.2.1"
+  },
+  "keywords": [
+    "satyahook",
+    "webhooks",
+    "localhost",
+    "razorpay",
+    "cashfree",
+    "payments",
+    "india",
+    "cli"
+  ]
+}
