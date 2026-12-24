@@ -1,0 +1,126 @@
+[
+  {
+    "name": "a real signature",
+    "gateway": "razorpay",
+    "secret": "satyahook-demo",
+    "body": "{\"event\":\"payment.captured\",\"payload\":{\"payment\":{\"entity\":{\"id\":\"pay_DEMO1\",\"amount\":49900,\"currency\":\"INR\"}}}}",
+    "signature": "f8346508d3c6a23489a3ca3d8097491b8ef6513ed92c8993f8dc5e62a916dafe",
+    "valid": true
+  },
+  {
+    "name": "the same JSON with other spacing has its own signature",
+    "gateway": "razorpay",
+    "secret": "satyahook-demo",
+    "body": "{\"event\": \"payment.captured\",\"payload\": {\"payment\": {\"entity\": {\"id\": \"pay_DEMO1\",\"amount\": 49900,\"currency\": \"INR\"}}}}",
+    "signature": "d2039516208a5b1e4db07100b43c8a419e2904263feb17ce2cd1fe6a358bfdc0",
+    "valid": true
+  },
+  {
+    "name": "parsed and written again: the bytes changed, so it is refused",
+    "gateway": "razorpay",
+    "secret": "satyahook-demo",
+    "body": "{\"event\": \"payment.captured\",\"payload\": {\"payment\": {\"entity\": {\"id\": \"pay_DEMO1\",\"amount\": 49900,\"currency\": \"INR\"}}}}",
+    "signature": "f8346508d3c6a23489a3ca3d8097491b8ef6513ed92c8993f8dc5e62a916dafe",
+    "valid": false
+  },
+  {
+    "name": "one paisa changed",
+    "gateway": "razorpay",
+    "secret": "satyahook-demo",
+    "body": "{\"event\":\"payment.captured\",\"payload\":{\"payment\":{\"entity\":{\"id\":\"pay_DEMO1\",\"amount\":49901,\"currency\":\"INR\"}}}}",
+    "signature": "f8346508d3c6a23489a3ca3d8097491b8ef6513ed92c8993f8dc5e62a916dafe",
+    "valid": false
+  },
+  {
+    "name": "another secret",
+    "gateway": "razorpay",
+    "secret": "satyahook-demo",
+    "body": "{\"event\":\"payment.captured\",\"payload\":{\"payment\":{\"entity\":{\"id\":\"pay_DEMO1\",\"amount\":49900,\"currency\":\"INR\"}}}}",
+    "signature": "8ec6ca4a77a9b1db501c35747f82d27f7821ea92463390de3283b8712b6b84c9",
+    "valid": false
+  },
+  {
+    "name": "signature cut short",
+    "gateway": "razorpay",
+    "secret": "satyahook-demo",
+    "body": "{\"event\":\"payment.captured\",\"payload\":{\"payment\":{\"entity\":{\"id\":\"pay_DEMO1\",\"amount\":49900,\"currency\":\"INR\"}}}}",
+    "signature": "f8346508d3c6a23489a3ca3d8097491b8ef6513ed92c8993f8dc5e62a916daf",
+    "valid": false
+  },
+  {
+    "name": "signature in capital letters",
+    "gateway": "razorpay",
+    "secret": "satyahook-demo",
+    "body": "{\"event\":\"payment.captured\",\"payload\":{\"payment\":{\"entity\":{\"id\":\"pay_DEMO1\",\"amount\":49900,\"currency\":\"INR\"}}}}",
+    "signature": "F8346508D3C6A23489A3CA3D8097491B8EF6513ED92C8993F8DC5E62A916DAFE",
+    "valid": false
+  },
+  {
+    "name": "no signature",
+    "gateway": "razorpay",
+    "secret": "satyahook-demo",
+    "body": "{\"event\":\"payment.captured\",\"payload\":{\"payment\":{\"entity\":{\"id\":\"pay_DEMO1\",\"amount\":49900,\"currency\":\"INR\"}}}}",
+    "signature": "",
+    "valid": false
+  },
+  {
+    "name": "Hindi text, as UTF-8 bytes",
+    "gateway": "razorpay",
+    "secret": "satyahook-demo",
+    "body": "{\"event\":\"payment.captured\",\"payload\":{\"payment\":{\"entity\":{\"id\":\"pay_DEMO2\",\"amount\":100,\"notes\":{\"city\":\"तृश्शूर\"}}}}}",
+    "signature": "adfae3fc76acea5700cda1485a11b1a2069159309fd85584b0fbbb8ebe2f4067",
+    "valid": true
+  },
+  {
+    "name": "the same Hindi text as \\u escapes: other bytes",
+    "gateway": "razorpay",
+    "secret": "satyahook-demo",
+    "body": "{\"event\":\"payment.captured\",\"payload\":{\"payment\":{\"entity\":{\"id\":\"pay_DEMO2\",\"amount\":100,\"notes\":{\"city\":\"\\u0924\\u0943\\u0936\\u094d\\u0936\\u0942\\u0930\"}}}}}",
+    "signature": "adfae3fc76acea5700cda1485a11b1a2069159309fd85584b0fbbb8ebe2f4067",
+    "valid": false
+  },
+  {
+    "name": "an empty body",
+    "gateway": "razorpay",
+    "secret": "satyahook-demo",
+    "body": "",
+    "signature": "0ce29764b9d0351fd4e0de43bbdec2ad62c81ee6a39417cb529b2f9b3f91247c",
+    "valid": true
+  },
+  {
+    "name": "Cashfree: time and body signed together",
+    "gateway": "cashfree",
+    "secret": "satyahook-demo",
+    "timestamp": "1766545200000",
+    "body": "{\"type\":\"PAYMENT_SUCCESS_WEBHOOK\",\"data\":{\"payment\":{\"cf_payment_id\":\"1001\",\"payment_amount\":499.50}}}",
+    "signature": "pVPjERcT+e0BEN931n50d3Yv4KOqV8huUYNjvpeA5Tk=",
+    "valid": true
+  },
+  {
+    "name": "Cashfree: another time",
+    "gateway": "cashfree",
+    "secret": "satyahook-demo",
+    "timestamp": "1766545200001",
+    "body": "{\"type\":\"PAYMENT_SUCCESS_WEBHOOK\",\"data\":{\"payment\":{\"cf_payment_id\":\"1001\",\"payment_amount\":499.50}}}",
+    "signature": "pVPjERcT+e0BEN931n50d3Yv4KOqV8huUYNjvpeA5Tk=",
+    "valid": false
+  },
+  {
+    "name": "Cashfree: 499.50 written as 499.5 is other bytes",
+    "gateway": "cashfree",
+    "secret": "satyahook-demo",
+    "timestamp": "1766545200000",
+    "body": "{\"type\":\"PAYMENT_SUCCESS_WEBHOOK\",\"data\":{\"payment\":{\"cf_payment_id\":\"1001\",\"payment_amount\":499.5}}}",
+    "signature": "pVPjERcT+e0BEN931n50d3Yv4KOqV8huUYNjvpeA5Tk=",
+    "valid": false
+  },
+  {
+    "name": "Cashfree: hex where base64 is expected",
+    "gateway": "cashfree",
+    "secret": "satyahook-demo",
+    "timestamp": "1766545200000",
+    "body": "{\"type\":\"PAYMENT_SUCCESS_WEBHOOK\",\"data\":{\"payment\":{\"cf_payment_id\":\"1001\",\"payment_amount\":499.50}}}",
+    "signature": "a553e3111713f9ed0110df77d67e7477762fe0a3aa57c86e518363be9780e539",
+    "valid": false
+  }
+]

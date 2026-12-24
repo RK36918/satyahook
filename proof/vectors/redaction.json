@@ -1,0 +1,169 @@
+[
+  {
+    "name": "Razorpay payment",
+    "received": {
+      "event": "payment.captured",
+      "payload": {
+        "payment": {
+          "entity": {
+            "id": "pay_DEMO1",
+            "order_id": "order_DEMO1",
+            "amount": 49900,
+            "currency": "INR",
+            "status": "captured",
+            "method": "upi",
+            "email": "asha@example.com",
+            "contact": "+919000000000",
+            "vpa": "asha@examplebank",
+            "description": "Asha Menon",
+            "card": {
+              "last4": "1111",
+              "name": "Asha Menon"
+            },
+            "acquirer_data": {
+              "rrn": "535912345678"
+            },
+            "notes": {
+              "woocommerce_order_id": "10432",
+              "address": "12 MG Road, Thrissur"
+            },
+            "created_at": 1766545200
+          }
+        }
+      }
+    },
+    "stored": {
+      "_redacted": "satyahook.redaction.v1",
+      "event": "payment.captured",
+      "payload": {
+        "payment": {
+          "entity": {
+            "id": "pay_DEMO1",
+            "amount": 49900,
+            "currency": "INR",
+            "status": "captured",
+            "created_at": 1766545200,
+            "order_id": "order_DEMO1",
+            "method": "upi",
+            "acquirer_data": {
+              "rrn": "535912345678"
+            },
+            "notes": {
+              "woocommerce_order_id": "10432"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "Cashfree payment",
+    "received": {
+      "type": "PAYMENT_SUCCESS_WEBHOOK",
+      "data": {
+        "order": {
+          "order_id": "ord_77",
+          "order_amount": 499.5
+        },
+        "payment": {
+          "cf_payment_id": "1001",
+          "payment_status": "SUCCESS",
+          "payment_amount": 499.5,
+          "bank_reference": "535912345678",
+          "payment_method": {
+            "upi": {
+              "upi_id": "ravi@examplebank"
+            }
+          }
+        },
+        "customer_details": {
+          "customer_name": "Ravi",
+          "customer_email": "ravi@example.com",
+          "customer_phone": "9000000000"
+        }
+      }
+    },
+    "stored": {
+      "_redacted": "satyahook.redaction.v1",
+      "type": "PAYMENT_SUCCESS_WEBHOOK",
+      "data": {
+        "order": {
+          "order_id": "ord_77",
+          "order_amount": 499.5
+        },
+        "payment": {
+          "cf_payment_id": "1001",
+          "payment_status": "SUCCESS",
+          "payment_amount": 499.5,
+          "bank_reference": "535912345678"
+        }
+      }
+    }
+  },
+  {
+    "name": "A phone number typed as the order number is dropped",
+    "received": {
+      "event": "payment.captured",
+      "payload": {
+        "payment": {
+          "entity": {
+            "id": "pay_DEMO3",
+            "amount": 100,
+            "notes": {
+              "woocommerce_order_id": "9000000000"
+            }
+          }
+        }
+      }
+    },
+    "stored": {
+      "_redacted": "satyahook.redaction.v1",
+      "event": "payment.captured",
+      "payload": {
+        "payment": {
+          "entity": {
+            "id": "pay_DEMO3",
+            "amount": 100
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "An amount that is not whole paise is dropped, not rounded",
+    "received": {
+      "event": "payment.captured",
+      "payload": {
+        "payment": {
+          "entity": {
+            "id": "pay_DEMO4",
+            "amount": 499.5
+          }
+        }
+      }
+    },
+    "stored": {
+      "_redacted": "satyahook.redaction.v1",
+      "event": "payment.captured",
+      "payload": {
+        "payment": {
+          "entity": {
+            "id": "pay_DEMO4"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "A gateway it does not know keeps only the event name",
+    "received": {
+      "event": "order.paid",
+      "buyer": "Asha",
+      "phone": "9000000000"
+    },
+    "stored": {
+      "_redacted": "satyahook.redaction.v1",
+      "event": "order.paid"
+    }
+  }
+]

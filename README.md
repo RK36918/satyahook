@@ -41,6 +41,14 @@ npx skills add RK36918/satyahook
 - `cashfree-webhooks`
 - `woocommerce-payments`: paid orders stuck on Pending payment
 
+## Check Satyahook's maths yourself
+
+[proof/](proof/README.md) has the code Satyahook uses to check signatures, turn rupees into exact paise, and drop customer details in mirror mode, with 47 cases you can run on your own computer. It also says what it does not prove.
+
+```sh
+cd proof && node --test verify.test.js
+```
+
 ## Guides
 
 - [Test Razorpay webhooks on localhost](https://satyahook.com/guides/test-razorpay-webhooks-localhost)

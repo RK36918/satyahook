@@ -3,7 +3,7 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js proof/verify.test.js"
   },
   "devDependencies": {
     "express": "^4.21.0"

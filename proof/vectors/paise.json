@@ -1,0 +1,110 @@
+[
+  {
+    "rupees": "499",
+    "paise": 49900
+  },
+  {
+    "rupees": "499.5",
+    "paise": 49950
+  },
+  {
+    "rupees": "499.50",
+    "paise": 49950
+  },
+  {
+    "rupees": "0.01",
+    "paise": 1
+  },
+  {
+    "rupees": "0",
+    "paise": 0
+  },
+  {
+    "rupees": "-10.25",
+    "paise": -1025
+  },
+  {
+    "rupees": "0.29",
+    "paise": 29
+  },
+  {
+    "rupees": "1.15",
+    "paise": 115
+  },
+  {
+    "rupees": "19.99",
+    "paise": 1999
+  },
+  {
+    "rupees": "90071992547409.91",
+    "paise": 9007199254740991
+  },
+  {
+    "rupees": 499.5,
+    "paise": 49950
+  },
+  {
+    "rupees": 0.29,
+    "paise": 29
+  },
+  {
+    "rupees": "90071992547409.92",
+    "paise": null
+  },
+  {
+    "rupees": "499.505",
+    "paise": null
+  },
+  {
+    "rupees": "499.500",
+    "paise": null
+  },
+  {
+    "rupees": "1e3",
+    "paise": null
+  },
+  {
+    "rupees": "1,000",
+    "paise": null
+  },
+  {
+    "rupees": "Rs 499",
+    "paise": null
+  },
+  {
+    "rupees": "499.",
+    "paise": null
+  },
+  {
+    "rupees": ".5",
+    "paise": null
+  },
+  {
+    "rupees": "+5",
+    "paise": null
+  },
+  {
+    "rupees": "",
+    "paise": null
+  },
+  {
+    "rupees": "NaN",
+    "paise": null
+  },
+  {
+    "rupees": "०.५",
+    "paise": null
+  },
+  {
+    "rupees": 10.005,
+    "paise": null
+  },
+  {
+    "rupees": null,
+    "paise": null
+  },
+  {
+    "rupees": true,
+    "paise": null
+  }
+]
